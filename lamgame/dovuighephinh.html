@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đố Vui Ghép Hình</title>
+    <style>
+        /* CSS cho trò chơi ghép hình */ 
+        :root {
+            --primary-color: #3498db;
+            --primary-dark: #2980b9;
+            --secondary-color: #2c3e50;
+            --success-color: #27ae60;
+            --background-color: #f7f9fc;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        h1 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+        
+        .puzzle-wrapper {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin: 20px 0;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        #puzzle-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        #puzzle-board {
+            width: 400px;
+            height: 400px;
+            display: grid;
+            gap: 2px;
+            background-color: #ddd;
+            border: 2px solid var(--secondary-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            margin: 0 auto;
+        }
+        
+        .puzzle-tile {
+            background-repeat: no-repeat;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border-radius: 3px;
+            position: relative;
+        }
+        
+        .puzzle-tile:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+            z-index: 10;
+        }
+        
+        .puzzle-tile.empty {
+            background-color: transparent;
+            cursor: default;
+            box-shadow: none;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        button:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        #shuffle-btn {
+            background-color: #e74c3c;
+        }
+        
+        #shuffle-btn:hover {
+            background-color: #c0392b;
+        }
+        
+        #nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 300px;
+            margin-top: 15px;
+        }
+        
+        #message-container {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        #puzzle-message {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--success-color);
+            height: 24px;
+        }
+        
+        .puzzle-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: var(--secondary-color);
+        }
+        
+        .puzzle-preview {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+        
+        .puzzle-preview img {
+            width: 100px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        
+        .puzzle-preview img:hover {
+            transform: scale(1.05);
+        }
+        
+        .puzzle-preview img.active {
+            border-color: var(--primary-color);
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .difficulty-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .difficulty-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .difficulty-btn:not(.active) {
+            background-color: #e0e0e0;
+            color: #555;
+        }
+        
+        .difficulty-btn.easy {
+            border: 2px solid #27ae60;
+        }
+        
+        .difficulty-btn.easy.active {
+            background-color: #27ae60;
+        }
+        
+        .difficulty-btn.medium {
+            border: 2px solid #f39c12;
+        }
+        
+        .difficulty-btn.medium.active {
+            background-color: #f39c12;
+        }
+        
+        .difficulty-btn.hard {
+            border: 2px solid #e74c3c;
+        }
+        
+        .difficulty-btn.hard.active {
+            background-color: #e74c3c;
+        }
+        
+        @media (max-width: 500px) {
+            #puzzle-board {
+                width: 320px;
+                height: 320px;
+            }
+            
+            .puzzle-wrapper {
+                padding: 15px;
+            }
+        }
+        
+        @media (max-width: 350px) {
+            #puzzle-board {
+                width: 280px;
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Đố Vui Ghép Hình</h1>
+    
+    <div class="puzzle-wrapper">
+        <div class="puzzle-info">
+            <span id="current-puzzle">Hình 1/3</span>
+            <span id="current-difficulty">Mức độ: Trung bình</span>
+            <span id="moves-count">Số bước: 0</span>
+        </div>
+        
+        <div class="puzzle-preview">
+            <img src="https://cdn-media.sforum.vn/storage/app/media/ctv_seo4/Van%20Pham/7/hinh-nen-sieu-xe-1.jpg" class="active" data-index="0" alt="Puzzle 1">
+            <img src="https://i.pinimg.com/736x/33/f5/ed/33f5ed9b5e6a10d2b5abd61949162f56.jpg" data-index="1" alt="Puzzle 2">
+            <img src="https://vanhoadoisong.vn/wp-content/uploads/2022/05/100-hinh-nen-anh-sieu-xe-dep-full-hd-cho-may-tinh-dien-thoai-01.jpg" data-index="2" alt="Puzzle 3">
+            <!-- <img src="https://phongvu.vn/cong-nghe/wp-content/uploads/2024/09/130-hinh-nen-may-tinh-4k-2-1024x640.jpg" data-index="2" alt="Puzzle 3"> -->
+        </div>
+        
+        <div class="difficulty-selector">
+            <button class="difficulty-btn easy" data-difficulty="easy">Dễ</button>
+            <button class="difficulty-btn medium active" data-difficulty="medium">Trung bình</button>
+            <button class="difficulty-btn hard" data-difficulty="hard">Khó</button>
+        </div>
+        
+        <div id="puzzle-container">
+            <div id="puzzle-board"></div>
+            
+            <div class="button-group">
+                <button id="shuffle-btn">🔄 Trộn Hình</button>
+            </div>
+            
+            <div id="nav-buttons">
+                <button id="prev-btn">⬅️ Hình Trước</button>
+                <button id="next-btn">Hình Tiếp ➡️</button>
+            </div>
+            
+            <div id="message-container">
+                <div id="puzzle-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== ĐỐ VUI GHÉP HÌNH ==========
+        const puzzleBoard = document.getElementById('puzzle-board');
+        const puzzleMessage = document.getElementById('puzzle-message');
+        const shuffleBtn = document.getElementById('shuffle-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const currentPuzzleText = document.getElementById('current-puzzle');
+        const currentDifficultyText = document.getElementById('current-difficulty');
+        const movesCountText = document.getElementById('moves-count');
+        const previewImages = document.querySelectorAll('.puzzle-preview img');
+        const difficultyBtns = document.querySelectorAll('.difficulty-btn');
+
+        // Cấu hình puzzle
+        const PUZZLE_IMAGES = [
+            'https://cdn-media.sforum.vn/storage/app/media/ctv_seo4/Van%20Pham/7/hinh-nen-sieu-xe-1.jpg', // Phong cảnh núi
+            'https://i.pinimg.com/736x/33/f5/ed/33f5ed9b5e6a10d2b5abd61949162f56.jpg', // Bãi biển
+            'https://vanhoadoisong.vn/wp-content/uploads/2022/05/100-hinh-nen-anh-sieu-xe-dep-full-hd-cho-may-tinh-dien-thoai-01.jpg'  // Chim cánh cụt
+            // 'https://phongvu.vn/cong-nghe/wp-content/uploads/2024/09/130-hinh-nen-may-tinh-4k-2-1024x640.jpg' 
+        ];
+        
+        // Cấu hình cho các mức độ
+        const DIFFICULTY_LEVELS = {
+            easy: { rows: 3, cols: 3, name: 'Dễ' },
+            medium: { rows: 4, cols: 4, name: 'Trung bình' },
+            hard: { rows: 5, cols: 5, name: 'Khó' }
+        };
+        
+        // Lưu mức độ của từng hình ảnh
+        const puzzleDifficulties = [
+            'medium',  // Mức độ mặc định cho hình 1
+            'medium',  // Mức độ mặc định cho hình 2
+            'medium'   // Mức độ mặc định cho hình 3
+        ];
+        
+        let currentPuzzleIndex = 0;
+        let currentDifficulty = puzzleDifficulties[currentPuzzleIndex];
+        let PUZZLE_ROWS = DIFFICULTY_LEVELS[currentDifficulty].rows;
+        let PUZZLE_COLS = DIFFICULTY_LEVELS[currentDifficulty].cols;
+        let tiles = [];
+        let blankIndex = PUZZLE_ROWS * PUZZLE_COLS - 1;
+        let moveCount = 0;
+        let isSolved = false;
+        
+        // Cập nhật nút độ khó
+        function updateDifficultyButtons() {
+            difficultyBtns.forEach(btn => {
+                const difficulty = btn.getAttribute('data-difficulty');
+                if (difficulty === currentDifficulty) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+            
+            currentDifficultyText.textContent = `Mức độ: ${DIFFICULTY_LEVELS[currentDifficulty].name}`;
+        }
+
+        // Tạo các mảnh puzzle
+        function createPuzzle() {
+            // Cập nhật cấu hình dựa trên độ khó hiện tại
+            currentDifficulty = puzzleDifficulties[currentPuzzleIndex];
+            PUZZLE_ROWS = DIFFICULTY_LEVELS[currentDifficulty].rows;
+            PUZZLE_COLS = DIFFICULTY_LEVELS[currentDifficulty].cols;
+            blankIndex = PUZZLE_ROWS * PUZZLE_COLS - 1;
+            
+            puzzleBoard.innerHTML = '';
+            tiles = [];
+            moveCount = 0;
+            isSolved = false;
+            
+            // Cập nhật grid
+            puzzleBoard.style.gridTemplateRows = `repeat(${PUZZLE_ROWS}, 1fr)`;
+            puzzleBoard.style.gridTemplateColumns = `repeat(${PUZZLE_COLS}, 1fr)`;
+            
+            updateMoveCount();
+            updateDifficultyButtons();
+            puzzleMessage.textContent = '';
+            
+            for (let i = 0; i < PUZZLE_ROWS * PUZZLE_COLS; i++) {
+                const tile = document.createElement('div');
+                tile.classList.add('puzzle-tile');
+                
+                if (i === blankIndex) {
+                    tile.classList.add('empty');
+                } else {
+                    // Tính toán vị trí background cho mỗi mảnh
+                    const row = Math.floor(i / PUZZLE_COLS);
+                    const col = i % PUZZLE_COLS;
+                    const xPos = (col * 100) / (PUZZLE_COLS - 1);
+                    const yPos = (row * 100) / (PUZZLE_ROWS - 1);
+                    
+                    tile.style.backgroundImage = `url(${PUZZLE_IMAGES[currentPuzzleIndex]})`;
+                    tile.style.backgroundSize = `${PUZZLE_COLS * 100}% ${PUZZLE_ROWS * 100}%`;
+                    tile.style.backgroundPosition = `${xPos}% ${yPos}%`;
+                }
+                
+                tile.setAttribute('data-index', i);
+                tiles.push(tile);
+                puzzleBoard.appendChild(tile);
+            }
+            
+            initOriginalIndices();
+            currentPuzzleText.textContent = `Hình ${currentPuzzleIndex + 1}/${PUZZLE_IMAGES.length}`;
+            
+            // Cập nhật trạng thái của hình thu nhỏ
+            previewImages.forEach((img, index) => {
+                if (index === currentPuzzleIndex) {
+                    img.classList.add('active');
+                } else {
+                    img.classList.remove('active');
+                }
+            });
+        }
+
+        // Trộn các mảnh puzzle
+        function shufflePuzzle() {
+            let moves = 500; // Số lần di chuyển ngẫu nhiên
+            
+            for (let i = 0; i < moves; i++) {
+                let neighbors = getMovableTiles(blankIndex);
+                let randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+                swapTiles(blankIndex, randomNeighbor);
+                blankIndex = randomNeighbor;
+            }
+            
+            moveCount = 0;
+            updateMoveCount();
+            puzzleMessage.textContent = 'Đã trộn xong, bắt đầu ghép hình nào! 🧩';
+            isSolved = false;
+        }
+
+        // Hoán đổi vị trí 2 mảnh
+        function swapTiles(index1, index2) {
+            [tiles[index1], tiles[index2]] = [tiles[index2], tiles[index1]];
+            renderTiles();
+        }
+
+        // Lấy danh sách các mảnh có thể di chuyển (liền kề ô trống)
+        function getMovableTiles(blankPos) {
+            const neighbors = [];
+            const row = Math.floor(blankPos / PUZZLE_COLS);
+            const col = blankPos % PUZZLE_COLS;
+            
+            if (row > 0) neighbors.push(blankPos - PUZZLE_COLS); // Trên
+            if (row < PUZZLE_ROWS - 1) neighbors.push(blankPos + PUZZLE_COLS); // Dưới
+            if (col > 0) neighbors.push(blankPos - 1); // Trái
+            if (col < PUZZLE_COLS - 1) neighbors.push(blankPos + 1); // Phải
+            
+            return neighbors;
+        }
+
+        // Hiển thị lại các mảnh puzzle
+        function renderTiles() {
+            puzzleBoard.innerHTML = '';
+            
+            for (let i = 0; i < tiles.length; i++) {
+                const tile = tiles[i];
+                tile.setAttribute('data-index', i);
+                puzzleBoard.appendChild(tile);
+            }
+        }
+
+        // Kiểm tra xem puzzle đã hoàn thành chưa
+        function checkSolved() {
+            for (let i = 0; i < tiles.length; i++) {
+                if (i !== blankIndex && parseInt(tiles[i].getAttribute('data-original')) !== i) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // Đánh dấu vị trí ban đầu của các mảnh để kiểm tra
+        function initOriginalIndices() {
+            for (let i = 0; i < tiles.length; i++) {
+                tiles[i].setAttribute('data-original', i);
+            }
+        }
+        
+        // Cập nhật số bước di chuyển
+        function updateMoveCount() {
+            movesCountText.textContent = `Số bước: ${moveCount}`;
+        }
+        
+        // Chuyển đến puzzle trước
+        function goToPrevPuzzle() {
+            if (currentPuzzleIndex > 0) {
+                currentPuzzleIndex--;
+                createPuzzle();
+            }
+        }
+        
+        // Chuyển đến puzzle tiếp theo
+        function goToNextPuzzle() {
+            if (currentPuzzleIndex < PUZZLE_IMAGES.length - 1) {
+                currentPuzzleIndex++;
+                createPuzzle();
+            }
+        }
+        
+        // Chuyển đến puzzle theo index
+        function goToPuzzle(index) {
+            if (index >= 0 && index < PUZZLE_IMAGES.length) {
+                currentPuzzleIndex = index;
+                createPuzzle();
+            }
+        }
+        
+        // Thiết lập độ khó mới
+        function setDifficulty(difficulty) {
+            puzzleDifficulties[currentPuzzleIndex] = difficulty;
+            createPuzzle();
+        }
+
+        // Xử lý sự kiện click trên các mảnh puzzle
+        puzzleBoard.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('puzzle-tile') || e.target.classList.contains('empty') || isSolved) {
+                return;
+            }
+            
+            const clickedIndex = parseInt(e.target.getAttribute('data-index'));
+            const movableTiles = getMovableTiles(blankIndex);
+            
+            if (movableTiles.includes(clickedIndex)) {
+                swapTiles(blankIndex, clickedIndex);
+                blankIndex = clickedIndex;
+                moveCount++;
+                updateMoveCount();
+                
+                if (checkSolved()) {
+                    puzzleMessage.textContent = '🎉 Chúc mừng! Bạn đã hoàn thành ghép hình!';
+                    isSolved = true;
+                }
+            }
+        });
+
+        // Xử lý sự kiện click nút trộn hình
+        shuffleBtn.addEventListener('click', () => {
+            createPuzzle();
+            shufflePuzzle();
+        });
+        
+        // Xử lý sự kiện click nút trước/tiếp theo
+        prevBtn.addEventListener('click', goToPrevPuzzle);
+        nextBtn.addEventListener('click', goToNextPuzzle);
+        
+        // Xử lý sự kiện click vào hình thu nhỏ
+        previewImages.forEach((img) => {
+            img.addEventListener('click', () => {
+                const index = parseInt(img.getAttribute('data-index'));
+                goToPuzzle(index);
+            });
+        });
+        
+        // Xử lý sự kiện thay đổi độ khó
+        difficultyBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const difficulty = btn.getAttribute('data-difficulty');
+                setDifficulty(difficulty);
+            });
+        });
+
+        // Khởi tạo puzzle khi trang được tải
+        createPuzzle();
+    </script>
+</body>
+</html>

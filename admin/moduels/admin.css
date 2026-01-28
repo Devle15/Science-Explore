@@ -1,0 +1,286 @@
+/* Reset và Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    position: relative;
+    overflow-x: hidden;
+    color: #333;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(60, 200, 255, 0.2) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(167, 119, 227, 0.2) 0%, transparent 25%);
+    z-index: -1;
+    animation: gradientShift 15s ease infinite alternate;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 100% 100%; }
+}
+table{
+    margin-left: 91px;
+}
+/* Container layout */
+.container {
+    width: 1270px;
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar styling */
+.left-wrap {
+    width: 250px;
+    background-color: rgba(44, 62, 80, 0.95);
+    color: white;
+    box-shadow: 2px 0 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    backdrop-filter: blur(8px);
+    z-index: 100;
+}
+
+.logo {
+    padding: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #3cc8ff;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    text-align: center;
+}
+
+.logo span {
+    color: white;
+    display: block;
+    margin-top: 5px;
+    font-size: 18px;
+}
+
+.menu ul {
+    list-style: none;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 5px 0;
+    border-radius: 8px;
+}
+
+
+.menu ul:hover {
+    background-color: rgba(255,255,255,0.1);
+    border-left: 4px solid #3cc8ff;
+    transform: translateX(5px);
+}
+
+.menu ul li i{
+    margin-right: 15px;
+    color: white;
+}
+/* Main content area */
+.right-wrap {
+    left: 42px;
+    flex: 1;
+    margin-left: 129px;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Welcome section */
+.welcome-glass {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.welcome-glass h1 {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+/* Stats cards */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    transition: all 0.4s ease;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+}
+
+.stat-card h3 {
+    color: #6c757d;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    color: #2c3e50;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Chart section */
+/* CHỈ PHẦN BIỂU ĐỒ - GIỮ NGUYÊN CÁC PHẦN KHÁC */
+
+/* Chart section */
+.chart-card {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    margin-bottom: 30px;
+}
+
+.chart-header h2 {
+    color: #2c3e50;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.chart {
+    position: relative;
+    height: 350px;
+}
+
+/* SVG chart styling - KHÔI PHỤC MÀU XANH */
+.line-chart {
+    width: 100%;
+    height: 100%;
+}
+
+.chart-axis {
+    stroke: #e2e8f0; /* Màu grid nhạt */
+    stroke-width: 1;
+}
+
+.chart-label {
+    fill: #94a3b8; /* Màu chữ trục */
+    font-size: 12px;
+}
+
+.chart-line {
+    fill: none;
+    stroke: #3cc8ff; /* Màu đường chính - xanh dương */
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+h1{
+    margin-left: 138px;
+}
+.chart-area {
+    fill: url(#gradient); /* Gradient xanh */
+    opacity: 0.6;
+}
+
+.chart-point {
+    fill: #3cc8ff; /* Màu điểm - xanh dương */
+    stroke: white;
+    stroke-width: 2;
+    r: 6; /* Kích thước điểm */
+}
+
+/* Định nghĩa lại gradient */
+.line-chart defs linearGradient stop:first-child {
+    stop-color: #3cc8ff; /* Xanh nhạt */
+    stop-opacity: 0.8;
+}
+
+.line-chart defs linearGradient stop:last-child {
+    stop-color: #3cc8ff; /* Xanh đậm */
+    stop-opacity: 0.1;
+}
+
+/* Particles - Lớn hơn và nổi bật hơn */
+.particle {
+    position: fixed;
+    border-radius: 80%;
+    z-index: -1;
+    animation: float 8s infinite ease-in-out;
+    opacity: 0.7;
+    filter: blur(1px);
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    50% { transform: translateY(-40px) rotate(180deg) scale(1.1); }
+}
+
+/* Responsive design */
+@media (max-width: 992px) {
+    .left-wrap {
+        width: 220px;
+    }
+    .right-wrap {
+        margin-left: 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .left-wrap {
+        width: 70px;
+    }
+    .logo span {
+        display: none;
+    }
+    .menu ul li {
+        display: none;
+    }
+    .right-wrap {
+        margin-left: 70px;
+        padding: 20px;
+    }
+    .stat-card, .chart-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+    .welcome-glass h1 {
+        font-size: 24px;
+    }
+}

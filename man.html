@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dải Tin Tức Theo Hàng Ngang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .news-container {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 15px;
+        }
+        
+        .items {
+            flex: 1;
+            background-color: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        
+        .NS-image-container {
+            position: relative;
+            height: 120px;
+            overflow: hidden;
+        }
+        
+        .NS-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .items:hover .NS-image {
+            transform: scale(1.05);
+        }
+        
+        .camera-icon {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .news-content {
+            padding: 10px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .NStitle {
+            color: #333;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            line-height: 1.4;
+            flex-grow: 1;
+            text-decoration: none;
+        }
+        
+        .NStitle:hover {
+            color: #c00;
+        }
+        
+        .comment-count {
+            display: flex;
+            align-items: center;
+            color: #888;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        
+        .comment-icon {
+            margin-right: 5px;
+            color: #888;
+        }
+        
+        .category-bar {
+            display: flex;
+            max-width: 1200px;
+            margin: 15px auto 0;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+        }
+        
+        .category {
+            padding: 8px 15px;
+            color: #555;
+            font-size: 14px;
+            font-weight: bold;
+            text-decoration: none;
+            position: relative;
+        }
+        
+        .category:hover {
+            color: #c00;
+        }
+        
+        .category.active {
+            color: #c00;
+        }
+        
+        .more-icon {
+            margin-left: auto;
+            padding: 8px 15px;
+            color: #888;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="news-container">
+        <!-- Tin 1 -->
+        <div class="items">
+            <div class="NS-image-container">
+                <img src="/api/placeholder/240/120" alt="Công an Vĩnh Long" class="NS-image">
+            </div>
+            <div class="news-content">
+                <a href="#" class="NStitle">Công an Vĩnh Long nêu khuyến cáo liên quan vụ nữ sinh tử vong</a>
+            </div>
+        </div>
+        
+        <!-- Tin 2 -->
+        <div class="items">
+            <div class="NS-image-container">
+                <img src="/api/placeholder/240/120" alt="Bản đồ Việt Nam" class="NS-image">
+                <div class="camera-icon">🔍</div>
+            </div>
+            <div class="news-content">
+                <a href="#" class="NStitle">Bản đồ Việt Nam rực rỡ được xếp từ hơn 1.000 chiếc nón lá ở Ninh Bình</a>
+            </div>
+        </div>
+        
+        <!-- Tin 3 -->
+        <div class="items">
+            <div class="NS-image-container">
+                <img src="/api/placeholder/240/120" alt="Thành nhầu" class="NS-image">
+            </div>
+            <div class="news-content">
+                <a href="#" class="NStitle">'Thành nhầu' trách bác sĩ 'chủ cứ đọa anh' để rồi phải cấp cứu viêm tụy cấp</a>
+            </div>
+        </div>
+        
+        <!-- Tin 4 -->
+        <div class="items">
+            <div class="NS-image-container">
+                <img src="/api/placeholder/240/120" alt="BTV Thụy Hằng" class="NS-image">
+            </div>
+            <div class="news-content">
+                <a href="#" class="NStitle">BTV Thuỷ Hằng VTV đang gây chú ý khi dẫn đại lễ 30/4 là ai?</a>
+                <div class="comment-count">
+                    <span class="comment-icon">💬</span>
+                    1
+                </div>
+            </div>
+        </div>
+        
+        <!-- Tin 5 -->
+        <div class="items">
+            <div class="NS-image-container">
+                <img src="/api/placeholder/240/120" alt="Bản đồ sáp nhập" class="NS-image">
+            </div>
+            <div class="news-content">
+                <a href="#" class="NStitle">Chuyện sáp nhập, đặt tên xã nhìn từ trường hợp huyện Diễn Châu, Yên Thành, Quỳnh Lưu ở Nghệ An</a>
+                <div class="comment-count">
+                    <span class="comment-icon">💬</span>
+                    7
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="category-bar">
+        <a href="#" class="category">Thời sự</a>
+        <a href="#" class="category">Du lịch</a>
+        <a href="#" class="category">Sức khỏe</a>
+        <a href="#" class="category">Văn hóa - Giải trí</a>
+        <a href="#" class="category active">Tuần Việt Nam</a>
+        <div class="more-icon">☰</div>
+    </div>
+</body>
+</html>

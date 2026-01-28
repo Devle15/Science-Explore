@@ -1,0 +1,154 @@
+/* News Section Specific Styles - Scoped to avoid conflicts
+.tintuc-page .news-title {
+    font-size: 50px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.tintuc-page .news-tag {
+    color: green;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HERO SECTION */
+.tintuc-page .featured-news {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.tintuc-page .featured-news .image-container {
+    margin-bottom: 10px;
+}
+
+.tintuc-page .featured-news .image-container img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.tintuc-page .featured-news .text-container h3 {
+    margin-top: 0;
+    font-size: 1.5em;
+    color: #333;
+}
+
+.tintuc-page .featured-news .text-container p {
+    line-height: 1.6;
+    color: black;
+    font-size: 2em;
+}
+
+.tintuc-page .featured-news .text-container a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #007bff;
+    text-decoration: none;
+}
+
+.tintuc-page .featured-news .text-container a:hover {
+    text-decoration: underline;
+}
+
+/* NEWS CONTAINER */
+.tintuc-page .news-list .containe {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 20px;
+    max-width: 850px; 
+    margin: 0 auto; 
+    padding: 10px; 
+}
+
+/* NEWS LIST ITEMS */
+.tintuc-page .news-item {
+    background-color: #dddddd;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.tintuc-page .news-item:hover {
+    transform: translateY(-15px);
+}
+
+.tintuc-page .news-item img {
+    display: block;
+    width: 400px;
+    height: 260px;
+    border-radius: 4px;
+    margin-bottom: 30px;
+}
+
+.tintuc-page .news-item h3 {
+    margin-top: 0;
+    font-size: 1em;
+    color: #333;
+}
+
+.tintuc-page .news-item p {
+    line-height: 1.5;
+    color: #666;
+}
+
+.tintuc-page .news-item a {
+    display: inline-block;
+    margin-top: 10px;
+    color: green;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.tintuc-page .news-item a:hover {
+    text-decoration: underline;
+}
+
+/* Pagination Styles */
+.tintuc-page .pagination {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    list-style: none;
+    padding: 0;
+}
+
+.tintuc-page .pagination li {
+    margin: 0 5px;
+}
+
+.tintuc-page .pagination a {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    color: #333;
+}
+
+.tintuc-page .pagination a:hover {
+    background-color: #eee;
+}
+
+.tintuc-page .pagination .active a {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .tintuc-page .news-list .containe {
+        grid-template-columns: 1fr;
+    }
+    
+    .tintuc-page .news-item img {
+        width: 100%;
+        height: auto;
+    }
+} 
