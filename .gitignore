@@ -1,0 +1,26 @@
+# IDE / Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PHP
+/vendor/
+
+# Env
+.env
+.env.*
+
+# Logs
+*.log
+
+# Node (if any)
+node_modules/
+
+# Docker
+*.tar
+
+# Cache
+.cache/
